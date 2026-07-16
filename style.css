@@ -1,0 +1,512 @@
+/* ==========================================================================
+   1. RESET & BASE STYLES (Sıfırlama və Əsas Stillər)
+   ========================================================================== */
+:root {
+    --primary-color: #00f0ff; /* Daha parlaq, kiber neon göy */
+    --primary-hover: #00bcd4;
+    --accent-color: #7000ff;  /* Kreativlik üçün bənövşəyi neon vurğu */
+    --bg-color: #0b0f19;      /* Daha dərin və premium tünd göy/qara */
+    --card-bg: rgba(30, 41, 59, 0.4); /* Şüşə effekti üçün yarımşəffaf */
+    --card-border: rgba(255, 255, 255, 0.05);
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Daha yumşaq keçid animasiyası */
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   2. BUTTONS (Dinamik və Parıldayan Düymələr)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px; /* Tam yuvarlaq, daha modern */
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn--primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.25);
+}
+
+.btn--primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.45);
+}
+
+.btn--secondary {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn--secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   3. HEADER & NAVIGATION (Glassmorphism Başlıq)
+   ========================================================================== */
+.header {
+    background-color: rgba(11, 15, 25, 0.7);
+    backdrop-filter: blur(12px); /* Şüşə arxası dumanlılıq */
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.header-logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.header-logo span {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header__nav {
+    display: none; 
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header__theme-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    transition: var(--transition);
+}
+
+.header__theme-btn:hover {
+    color: var(--primary-color);
+    transform: rotate(15deg);
+}
+
+/* ==========================================================================
+   4. HERO SECTION (Kreativ Arxa Plan Vurğusu)
+   ========================================================================== */
+.hero {
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+}
+
+/* Arxa plandakı bənövşəyi/göy işıq ləkələri */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(112, 0, 255, 0.15) 100%);
+    filter: blur(80px);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.hero__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.hero__title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.hero__title span {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero__description {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   5. FEATURES SECTION (Premium Hover Kartlar)
+   ========================================================================== */
+.features {
+    padding: 80px 0;
+}
+
+.features__title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+
+.features__title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.features__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Şüşə effektli (Glassmorphism) Kartlar */
+.card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 40px 30px;
+    border-radius: 16px;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 240, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+                0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.card__icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 24px;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.card:hover .card__icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card__title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.card__text {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   6. STATS SECTION (İnkişaf və Nailiyyət Kartları)
+   ========================================================================== */
+.stats {
+    padding: 80px 0;
+    background: linear-gradient(180deg, rgba(11, 15, 25, 0) 0%, rgba(30, 41, 59, 0.3) 50%, rgba(11, 15, 25, 0) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.stats__title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+
+/* 2x2 Mobil Grid */
+.stats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.stats__card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    padding: 24px 16px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    transition: var(--transition);
+}
+
+.stats__card:hover {
+    transform: scale(1.03);
+    border-color: rgba(112, 0, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stats__number {
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary-color), #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+}
+
+.stats__label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   7. CONTACT SECTION (Futuristik Əlaqə Formu)
+   ========================================================================== */
+.contact {
+    padding: 80px 0;
+}
+
+.contact__title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.contact__subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 45px;
+    font-size: 1rem;
+}
+
+.form {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 35px 24px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.form__group {
+    margin-bottom: 24px;
+}
+
+.form__label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    color: var(--text-color);
+}
+
+.form__input {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: rgba(11, 15, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form__input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.1),
+                inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.form__textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form__submit-btn {
+    width: 100%;
+    padding: 16px;
+}
+
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
+.footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: center;
+}
+
+.footer__copy {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE MEDIA QUERIES (Dizayn Breakpoint-ləri)
+   ========================================================================== */
+
+/* Tablet Breakpoint (768px və yuxarı) */
+@media (min-width: 768px) {
+    .hero {
+        padding: 150px 0;
+    }
+
+    .hero__title {
+        font-size: 3.8rem;
+    }
+
+    .hero__description {
+        font-size: 1.2rem;
+    }
+
+    .hero__actions {
+        flex-direction: row;
+        width: auto;
+        gap: 20px;
+    }
+
+    /* 2 sütunlu grid */
+    .features__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .stats__card {
+        padding: 35px 20px;
+    }
+
+    .stats__number {
+        font-size: 2.6rem;
+    }
+
+    .stats__label {
+        font-size: 0.9rem;
+    }
+
+    .form {
+        padding: 50px;
+    }
+}
+
+/* Desktop Breakpoint (1024px və yuxarı) */
+@media (min-width: 1024px) {
+    /* Masaüstü menyunu aktivləşdiririk */
+    .header__nav {
+        display: block;
+    }
+
+    .nav-list {
+        display: flex;
+        gap: 40px;
+    }
+
+    .header__item {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .header__item:hover {
+        color: var(--primary-color);
+    }
+
+    /* 3 sütunlu features grid */
+    .features__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Stats: Masaüstündə tam yan-yana 4 sütun */
+    .stats__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
