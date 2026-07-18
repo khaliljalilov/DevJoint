@@ -9,8 +9,8 @@
 --------------------------------- */
 :root {
     /* Rənglər */
-    --primary-color: #6366f1;
-    --primary-color-dark: #4f46e5;
+    --primary-color: #4f46e5;
+    --primary-color-dark: #4338ca;
     --secondary-color: #14b8a6;
     --text-color: #1e1e2e;
     --text-muted: #5c5c70;
@@ -48,6 +48,9 @@ body.dark-theme {
     --bg-alt: #1a1a24;
     --border-color: #2b2b38;
     --white: #1a1a24;
+    /* Qaranlıq fonda kifayət qədər kontrast üçün daha açıq indiqo tonları */
+    --primary-color: #818cf8;
+    --primary-color-dark: #a5b4fc;
 }
 
 /* ---------------------------------
@@ -442,7 +445,7 @@ button {
 .form__input:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
 /* Validasiya uğursuz olan sahə */
@@ -578,5 +581,52 @@ button {
 
     .stats {
         padding: 80px 0;
+    }
+}
+
+/* ==========================================================================
+   12. ƏLÇATANLIQ (Accessibility)
+   ========================================================================== */
+
+/* Bütün klikable elementlər üçün aydın, brend rənginə uyğun fokus göstəricisi.
+   :focus-visible yalnız klaviatura ilə fokuslananda görünür (siçan klikində yox) */
+a:focus-visible,
+button:focus-visible,
+.header__item:focus-visible,
+.header__theme-btn:focus-visible,
+.btn:focus-visible,
+.form__input:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* Skip-link: klaviatura istifadəçisi header-i keçib birbaşa məzmuna keçə bilsin.
+   Default gizlidir, yalnız Tab ilə fokuslananda ekrana çıxır */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 1000;
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: var(--white, #ffffff);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: top var(--transition);
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* Hərəkəti azaltmaq istəyən istifadəçilər üçün animasiyaları söndür */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
     }
 }

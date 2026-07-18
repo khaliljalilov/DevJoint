@@ -10,6 +10,9 @@
 </head>
 
 <body>
+    <!-- Skip-link: klaviatura istifadəçisi header-i keçib birbaşa məzmuna keçə bilsin -->
+    <a href="#main-content" class="skip-link">Əsas məzmuna keç</a>
+
     <header class="header">
         <div class="header-container">
             <a href="https://devjoint.dev/" class="header-logo">Dev<span>joint</span></a>
@@ -21,134 +24,141 @@
                 </ul>
             </nav>
             <div class="header__actions">
-                <button id="theme-toggle" class="header__theme-btn" aria-label="Mövzunu dəyiş">
-                    <i class="fa-solid fa-moon"></i>
+                <button id="theme-toggle" class="header__theme-btn" aria-label="Mövzunu dəyiş" aria-pressed="false">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
                 <a href="#contact" class="btn btn--primary">Bizə Qoşul</a>
             </div>
         </div>
     </header>
-    <!-- HERO BÖLMƏSİ -->
-    <section class="hero">
-        <div class="container hero__container">
-            <h1 class="hero__title">Proqramçıların <br><span>İnkişaf</span> Platforması</h1>
-            <p class="hero__description">DevJoint proqramçıların bir araya gəldiyi, real vaxtda öyrəndiyi və birlikdə
-                inkişaf etdiyi müasir icmadır.</p>
-            <div class="hero__actions">
-                <a href="#features" class="btn btn--primary">Ətraflı Məlumat</a>
-                <a href="#contact" class="btn btn--secondary">Bizə Qoşul</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- NÖVBƏTİ ADDIM: ÖZƏLLİKLƏR (FEATURES) BÖLMƏSİ -->
-    <section class="features" id="features">
-        <div class="container features__container">
-            <h2 class="features__title">Niyə Məhz DevJoint?</h2>
-
-            <div class="features__grid">
-                <!-- 1-ci Kart -->
-                <div class="card">
-                    <div class="card__icon">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <h3 class="card__title">Sürətli Öyrənmə</h3>
-                    <p class="card__text">Praktiki layihələr və real tapşırıqlarla nəzəriyyəni dərhal təcrübəyə çevirin.
-                    </p>
-                </div>
-
-                <!-- 2-ci Kart -->
-                <div class="card">
-                    <div class="card__icon">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <h3 class="card__title">Canlı İcma</h3>
-                    <p class="card__text">Digər proqramçılarla təcrübə paylaşın, suallarınıza birlikdə cavab tapın.</p>
-                </div>
-
-                <!-- 3-cü Kart -->
-                <div class="card">
-                    <div class="card__icon">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
-                    <h3 class="card__title">Təcrübəli Mentorlar</h3>
-                    <p class="card__text">Sənayenin peşəkarlarından birbaşa rəy alın və səhvlərinizi sürətlə düzəldin.
-                    </p>
+    <main id="main-content">
+        <!-- HERO BÖLMƏSİ -->
+        <section class="hero">
+            <div class="container hero__container">
+                <h1 class="hero__title">Proqramçıların <br><span>İnkişaf</span> Platforması</h1>
+                <p class="hero__description">DevJoint proqramçıların bir araya gəldiyi, real vaxtda öyrəndiyi və birlikdə
+                    inkişaf etdiyi müasir icmadır.</p>
+                <div class="hero__actions">
+                    <a href="#features" class="btn btn--primary">Ətraflı Məlumat</a>
+                    <a href="#contact" class="btn btn--secondary">Bizə Qoşul</a>
                 </div>
             </div>
-        </div>
-    </section>
-    <!-- STATİSTİKA BÖLMƏSİ -->
-    <section class="stats" id="stats">
-        <div class="container stats__container">
-            <h2 class="stats__title">Rəqəmlərlə DevJoint</h2>
+        </section>
 
-            <div class="stats__grid">
-                <!-- 1-ci Statistika Kartı -->
-                <div class="stats__card">
-                    <span class="stats__number">10k+</span>
-                    <p class="stats__label">Aktiv Üzv</p>
-                </div>
+        <!-- ÖZƏLLİKLƏR (FEATURES) BÖLMƏSİ -->
+        <section class="features" id="features">
+            <div class="container features__container">
+                <h2 class="features__title">Niyə Məhz DevJoint?</h2>
 
-                <!-- 2-ci Statistika Kartı -->
-                <div class="stats__card">
-                    <span class="stats__number">150+</span>
-                    <p class="stats__label">Real Layihə</p>
-                </div>
+                <div class="features__grid">
+                    <!-- 1-ci Kart -->
+                    <div class="card">
+                        <div class="card__icon">
+                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Sürətli Öyrənmə</h3>
+                        <p class="card__text">Praktiki layihələr və real tapşırıqlarla nəzəriyyəni dərhal təcrübəyə çevirin.
+                        </p>
+                    </div>
 
-                <!-- 3-cü Statistika Kartı -->
-                <div class="stats__card">
-                    <span class="stats__number">50+</span>
-                    <p class="stats__label">Təcrübəli Mentor</p>
-                </div>
+                    <!-- 2-ci Kart -->
+                    <div class="card">
+                        <div class="card__icon">
+                            <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Canlı İcma</h3>
+                        <p class="card__text">Digər proqramçılarla təcrübə paylaşın, suallarınıza birlikdə cavab tapın.</p>
+                    </div>
 
-                <!-- 4-cü Statistika Kartı -->
-                <div class="stats__card">
-                    <span class="stats__number">95%</span>
-                    <p class="stats__label">Uğur Nisbəti</p>
+                    <!-- 3-cü Kart -->
+                    <div class="card">
+                        <div class="card__icon">
+                            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="card__title">Təcrübəli Mentorlar</h3>
+                        <p class="card__text">Sənayenin peşəkarlarından birbaşa rəy alın və səhvlərinizi sürətlə düzəldin.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <!-- ƏLAQƏ BÖLMƏSİ -->
-    <section class="contact" id="contact">
-        <div class="container contact__container">
-            <h2 class="contact__title">Bizimlə Əlaqə</h2>
-            <p class="contact__subtitle">Suallarınız var? Formu doldurun, komandamız sizinlə 24 saat ərzində əlaqə
-                saxlasın.</p>
+        </section>
 
-            <form class="contact__form form" autocomplete="off">
-                <!-- Ad və Soyad sahəsi -->
-                <div class="form__group">
-                    <label for="user-name" class="form__label">Adınız və Soyadınız</label>
-                    <input type="text" id="user-name" name="name" class="form__input" placeholder="Məs. Əli Məmmədov"
-                        required>
+        <!-- STATİSTİKA BÖLMƏSİ -->
+        <section class="stats" id="stats">
+            <div class="container stats__container">
+                <h2 class="stats__title">Rəqəmlərlə DevJoint</h2>
+
+                <div class="stats__grid">
+                    <!-- 1-ci Statistika Kartı -->
+                    <div class="stats__card">
+                        <span class="stats__number">10k+</span>
+                        <p class="stats__label">Aktiv Üzv</p>
+                    </div>
+
+                    <!-- 2-ci Statistika Kartı -->
+                    <div class="stats__card">
+                        <span class="stats__number">150+</span>
+                        <p class="stats__label">Real Layihə</p>
+                    </div>
+
+                    <!-- 3-cü Statistika Kartı -->
+                    <div class="stats__card">
+                        <span class="stats__number">50+</span>
+                        <p class="stats__label">Təcrübəli Mentor</p>
+                    </div>
+
+                    <!-- 4-cü Statistika Kartı -->
+                    <div class="stats__card">
+                        <span class="stats__number">95%</span>
+                        <p class="stats__label">Uğur Nisbəti</p>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- E-poçt sahəsi -->
-                <div class="form__group">
-                    <label for="user-email" class="form__label">E-poçt Ünvanınız</label>
-                    <input type="email" id="user-email" name="email" class="form__input"
-                        placeholder="Məs. ali@example.com" required>
-                </div>
+        <!-- ƏLAQƏ BÖLMƏSİ -->
+        <section class="contact" id="contact">
+            <div class="container contact__container">
+                <h2 class="contact__title">Bizimlə Əlaqə</h2>
+                <p class="contact__subtitle">Suallarınız var? Formu doldurun, komandamız sizinlə 24 saat ərzində əlaqə
+                    saxlasın.</p>
 
-                <!-- Mesaj sahəsi -->
-                <div class="form__group">
-                    <label for="user-message" class="form__label">Mesajınız</label>
-                    <textarea id="user-message" name="message" class="form__input form__textarea"
-                        placeholder="Bizə yazmaq istədikləriniz..." required></textarea>
-                </div>
+                <form class="contact__form form" autocomplete="off" novalidate>
+                    <!-- Ad və Soyad sahəsi -->
+                    <div class="form__group">
+                        <label for="user-name" class="form__label">Adınız və Soyadınız</label>
+                        <input type="text" id="user-name" name="name" class="form__input" placeholder="Məs. Əli Məmmədov"
+                            required>
+                    </div>
 
-                <!-- Göndər Düyməsi -->
-                <button type="submit" class="btn btn--primary form__submit-btn">Mesajı Göndər</button>
-            </form>
-        </div>
-    </section>
+                    <!-- E-poçt sahəsi -->
+                    <div class="form__group">
+                        <label for="user-email" class="form__label">E-poçt Ünvanınız</label>
+                        <input type="email" id="user-email" name="email" class="form__input"
+                            placeholder="Məs. ali@example.com" required>
+                    </div>
+
+                    <!-- Mesaj sahəsi -->
+                    <div class="form__group">
+                        <label for="user-message" class="form__label">Mesajınız</label>
+                        <textarea id="user-message" name="message" class="form__input form__textarea"
+                            placeholder="Bizə yazmaq istədikləriniz..." required></textarea>
+                    </div>
+
+                    <!-- Göndər Düyməsi -->
+                    <button type="submit" class="btn btn--primary form__submit-btn">Mesajı Göndər</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
         <div class="container footer__container">
             <p class="footer__copy">&copy; 2026 DevJoint. Bütün hüquqlar qorunur.</p>
         </div>
     </footer>
+
     <script src="script.js"></script>
 </body>
 
