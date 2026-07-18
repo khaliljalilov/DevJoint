@@ -34,6 +34,10 @@
     /* Kölgə */
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    /* Sticky header hündürlüyü — JS ilə dəqiq ölçülüb yenilənir (scroll-margin-top üçün) */
+    --header-offset: 90px;
+    --error-color: #e11d48;
 }
 
 /* Qaranlıq Mövzu (Dark Theme) — JS ilə <body>-ə "dark-theme" class-ı əlavə olunur */
@@ -284,6 +288,13 @@ button {
 /* ==========================================================================
    6. FEATURES
    ========================================================================== */
+/* Sticky header altında bölmə başlıqlarının gizlənməsinin qarşısını al */
+#features,
+#stats,
+#contact {
+    scroll-margin-top: var(--header-offset);
+}
+
 .features {
     padding: 70px 0;
 }
@@ -434,6 +445,25 @@ button {
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
+/* Validasiya uğursuz olan sahə */
+.form__input.is-invalid {
+    border-color: var(--error-color);
+}
+
+.form__input.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+}
+
+.form__error {
+    display: none;
+    color: var(--error-color);
+    font-size: 0.85rem;
+}
+
+.form__error.is-visible {
+    display: block;
+}
+
 .form__textarea {
     min-height: 120px;
     resize: vertical;
@@ -442,6 +472,11 @@ button {
 .form__submit-btn {
     width: 100%;
     margin-top: 6px;
+}
+
+.form__submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 /* ==========================================================================

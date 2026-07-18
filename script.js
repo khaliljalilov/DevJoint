@@ -2,6 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
+    initHeaderOffset();
     initHeaderScrollShadow();
     initActiveNavLink();
     initStatsCounter();
@@ -41,7 +42,25 @@ function initThemeToggle() {
 }
 
 /* ---------------------------------------------------
-   2. Scroll edildikdə header-ə kölgə əlavə et
+   2. Header hündürlüyünü dəqiq ölç → CSS-də scroll-margin-top üçün istifadə olunur
+      (mobil/tablet/desktop-da header hündürlüyü fərqli olduğu üçün statik dəyər kifayət etmir)
+--------------------------------------------------- */
+function initHeaderOffset() {
+    const header = document.querySelector('.header');
+    if (!header) return;
+
+    const updateOffset = () => {
+        const height = header.offsetHeight;
+        document.documentElement.style.setProperty('--header-offset', `${height + 12}px`);
+    };
+
+    updateOffset();
+    window.addEventListener('resize', updateOffset);
+    window.addEventListener('orientationchange', updateOffset);
+}
+
+/* ---------------------------------------------------
+   3. Scroll edildikdə header-ə kölgə əlavə et
 --------------------------------------------------- */
 function initHeaderScrollShadow() {
     const header = document.querySelector('.header');
@@ -56,7 +75,7 @@ function initHeaderScrollShadow() {
 }
 
 /* ---------------------------------------------------
-   3. Scroll zamanı aktiv nav linkini izlə (Scrollspy)
+   4. Scroll zamanı aktiv nav linkini izlə (Scrollspy)
 --------------------------------------------------- */
 function initActiveNavLink() {
     const navLinks = document.querySelectorAll('.header__item');
@@ -79,7 +98,7 @@ function initActiveNavLink() {
 }
 
 /* ---------------------------------------------------
-   4. Statistika rəqəmlərini görünəndə sayaraq animasiya et
+   5. Statistika rəqəmlərini görünəndə sayaraq animasiya et
 --------------------------------------------------- */
 function initStatsCounter() {
     const statNumbers = document.querySelectorAll('.stats__number');
@@ -123,22 +142,108 @@ function initStatsCounter() {
 }
 
 /* ---------------------------------------------------
-   5. Əlaqə formasının idarə olunması (validasiya + göndərmə simulyasiyası)
+   6. Əlaqə formasının validasiyası + göndərmə simulyasiyası
+      Tələblər: boş sahə yoxlanışı, email regex, hər sahə üçün xəta mesajı
 --------------------------------------------------- */
 function initContactForm() {
     const form = document.querySelector('.contact__form');
     if (!form) return;
 
+    // Brauzerin öz validasiya pəncərələrini söndür — yalnız bizim custom xəta mesajları görünsün
+    form.setAttribute('novalidate', 'novalidate');
+
+    const nameInput = form.querySelector('#user-name');
+    const emailInput = form.querySelector('#user-email');
+    const messageInput = form.querySelector('#user-message');
     const submitBtn = form.querySelector('.form__submit-btn');
     const originalBtnText = submitBtn ? submitBtn.textContent : '';
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const fields = [
+        {
+            input: nameInput,
+            validate: (value) => {
+                if (!value.trim()) return 'Ad və soyadınızı daxil edin.';
+                if (value.trim().length < 2) return 'Ad ən azı 2 simvoldan ibarət olmalıdır.';
+                return '';
+            }
+        },
+        {
+            input: emailInput,
+            validate: (value) => {
+                if (!value.trim()) return 'E-poçt ünvanınızı daxil edin.';
+                if (!EMAIL_REGEX.test(value.trim())) return 'E-poçt düzgün formatda deyil (məs. ali@example.com).';
+                return '';
+            }
+        },
+        {
+            input: messageInput,
+            validate: (value) => {
+                if (!value.trim()) return 'Mesajınızı daxil edin.';
+                if (value.trim().length < 10) return 'Mesaj ən azı 10 simvoldan ibarət olmalıdır.';
+                return '';
+            }
+        }
+    ];
+
+    // Hər sahə üçün xəta mesajı elementini yarat (varsa təkrar yaratma)
+    fields.forEach(field => {
+        if (!field.input) return;
+        const group = field.input.closest('.form__group');
+        let errorEl = group.querySelector('.form__error');
+        if (!errorEl) {
+            errorEl = document.createElement('span');
+            errorEl.className = 'form__error';
+            errorEl.id = `${field.input.id}-error`;
+            errorEl.setAttribute('role', 'alert');
+            group.appendChild(errorEl);
+        }
+        field.errorEl = errorEl;
+        field.input.setAttribute('aria-describedby', errorEl.id);
+
+        // İstifadəçi yazmağa başlayanda o sahənin xətasını təmizlə
+        field.input.addEventListener('input', () => clearFieldError(field));
+    });
+
+    const showFieldError = (field, message) => {
+        field.input.classList.add('is-invalid');
+        field.input.setAttribute('aria-invalid', 'true');
+        field.errorEl.textContent = message;
+        field.errorEl.classList.add('is-visible');
+    };
+
+    const clearFieldError = (field) => {
+        field.input.classList.remove('is-invalid');
+        field.input.removeAttribute('aria-invalid');
+        field.errorEl.textContent = '';
+        field.errorEl.classList.remove('is-visible');
+    };
+
+    const validateAll = () => {
+        let firstInvalid = null;
+        let isValid = true;
+
+        fields.forEach(field => {
+            if (!field.input) return;
+            const message = field.validate(field.input.value);
+            if (message) {
+                isValid = false;
+                showFieldError(field, message);
+                if (!firstInvalid) firstInvalid = field.input;
+            } else {
+                clearFieldError(field);
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+        return isValid;
+    };
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();
 
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-        }
+        if (!validateAll()) return;
 
         if (submitBtn) {
             submitBtn.disabled = true;
@@ -148,6 +253,7 @@ function initContactForm() {
         // Backend hazır olmadığı üçün göndərməni simulyasiya edirik
         setTimeout(() => {
             form.reset();
+            fields.forEach(clearFieldError);
             if (submitBtn) {
                 submitBtn.textContent = 'Göndərildi ✓';
                 setTimeout(() => {
