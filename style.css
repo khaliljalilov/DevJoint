@@ -630,3 +630,146 @@ button:focus-visible,
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================================================
+   13. MENTOR QALEREYASİ — z-index / overlapping
+   ========================================================================== */
+
+/* Scroll-margin-top mövcud qayda içinə daxil et */
+#mentors {
+    scroll-margin-top: var(--header-offset);
+}
+
+.mentors {
+    padding: 70px 0;
+}
+
+.mentors__title {
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.mentors__subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 70px; /* Avatar overflow üçün əlavə boşluq */
+}
+
+.mentors__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px 24px;
+}
+
+/* -------------------------------------------------------
+   KART — avatar kart çərçivəsindən yuxarı kənara çıxır
+   ------------------------------------------------------- */
+.mentor-card {
+    position: relative;
+    padding: 56px 24px 28px; /* Yuxarıda avatar üçün yer */
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-color);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+    z-index: 1; /* Hover-da sibling kartların üstündə qalmaq üçün baza */
+}
+.mentor-card__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.mentor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    z-index: 2; /* Hover-da digər kartları "keç" */
+}
+
+/* Avatar wrapper — kartın yuxarı kənarından kənara çıxır (overlapping) */
+.mentor-card__avatar-wrap {
+    position: absolute;
+    top: -36px;          /* ← Əsas overlapping effekti */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;          /* ← Kart body-nin üstündə qalır */
+}
+
+/* Avatar dairəsi */
+.mentor-card__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: 3px solid var(--bg-color); /* Kart fonu ilə qovuşma */
+    box-shadow: var(--shadow-md);
+}
+
+/* Badge — avatar dairəsinin küncündə üst-üstə düşür */
+.mentor-card__badge {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 24px;
+    height: 24px;
+    background-color: #f59e0b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    border: 2px solid var(--bg-color);
+    z-index: 4; /* ← Avatar-ın da üstündə */
+}
+
+.mentor-card__name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.mentor-card__role {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+}
+
+.mentor-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.mentor-tag {
+    padding: 4px 12px;
+    background-color: var(--bg-alt);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+}
+
+@media (min-width: 768px) {
+    .mentors__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .mentors__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

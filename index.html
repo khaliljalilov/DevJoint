@@ -21,6 +21,7 @@
                     <li><a class="header__item" href="#features">Özəlliklər</a></li>
                     <li><a class="header__item" href="#stats">Statistikalar</a></li>
                     <li><a class="header__item" href="#contact">Əlaqə</a></li>
+                    <li><a class="header__item" href="#mentors">Mentorlar</a></li>
                 </ul>
             </nav>
             <div class="header__actions">
@@ -37,7 +38,8 @@
         <section class="hero">
             <div class="container hero__container">
                 <h1 class="hero__title">Proqramçıların <br><span>İnkişaf</span> Platforması</h1>
-                <p class="hero__description">DevJoint proqramçıların bir araya gəldiyi, real vaxtda öyrəndiyi və birlikdə
+                <p class="hero__description">DevJoint proqramçıların bir araya gəldiyi, real vaxtda öyrəndiyi və
+                    birlikdə
                     inkişaf etdiyi müasir icmadır.</p>
                 <div class="hero__actions">
                     <a href="#features" class="btn btn--primary">Ətraflı Məlumat</a>
@@ -58,7 +60,8 @@
                             <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
                         </div>
                         <h3 class="card__title">Sürətli Öyrənmə</h3>
-                        <p class="card__text">Praktiki layihələr və real tapşırıqlarla nəzəriyyəni dərhal təcrübəyə çevirin.
+                        <p class="card__text">Praktiki layihələr və real tapşırıqlarla nəzəriyyəni dərhal təcrübəyə
+                            çevirin.
                         </p>
                     </div>
 
@@ -68,7 +71,8 @@
                             <i class="fa-solid fa-users" aria-hidden="true"></i>
                         </div>
                         <h3 class="card__title">Canlı İcma</h3>
-                        <p class="card__text">Digər proqramçılarla təcrübə paylaşın, suallarınıza birlikdə cavab tapın.</p>
+                        <p class="card__text">Digər proqramçılarla təcrübə paylaşın, suallarınıza birlikdə cavab tapın.
+                        </p>
                     </div>
 
                     <!-- 3-cü Kart -->
@@ -77,7 +81,8 @@
                             <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
                         </div>
                         <h3 class="card__title">Təcrübəli Mentorlar</h3>
-                        <p class="card__text">Sənayenin peşəkarlarından birbaşa rəy alın və səhvlərinizi sürətlə düzəldin.
+                        <p class="card__text">Sənayenin peşəkarlarından birbaşa rəy alın və səhvlərinizi sürətlə
+                            düzəldin.
                         </p>
                     </div>
                 </div>
@@ -116,6 +121,69 @@
                 </div>
             </div>
         </section>
+        <!-- MENTOR QALEREYASİ BÖLMƏSİ -->
+        <section class="mentors" id="mentors">
+            <div class="container mentors__container">
+                <h2 class="mentors__title">Mentorlarımız</h2>
+                <p class="mentors__subtitle">Sənayenin ən yaxşı mütəxəssislərindən birbaşa öyrənin</p>
+
+                <div class="mentors__grid">
+                    <article class="mentor-card">
+                        <div class="mentor-card__avatar-wrap">
+                            <div class="mentor-card__avatar">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Anar Həsənov">
+                            </div>
+                            <span class="mentor-card__badge" aria-label="Üst mentor">★</span>
+                        </div>
+                        <div class="mentor-card__body">
+                            <h3 class="mentor-card__name">Anar Həsənov</h3>
+                            <p class="mentor-card__role">Full-Stack Developer</p>
+                            <div class="mentor-card__tags">
+                                <span class="mentor-tag">React</span>
+                                <span class="mentor-tag">Node.js</span>
+                                <span class="mentor-tag">PostgreSQL</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="mentor-card">
+                        <div class="mentor-card__avatar-wrap">
+                            <div class="mentor-card__avatar">
+                                <img src="https://i.pravatar.cc/150?img=47" alt="Leyla Quliyeva">
+                            </div>
+                            <span class="mentor-card__badge" aria-label="Üst mentor">★</span>
+                        </div>
+                        <div class="mentor-card__body">
+                            <h3 class="mentor-card__name">Leyla Quliyeva</h3>
+                            <p class="mentor-card__role">UI/UX Designer</p>
+                            <div class="mentor-card__tags">
+                                <span class="mentor-tag">Figma</span>
+                                <span class="mentor-tag">CSS</span>
+                                <span class="mentor-tag">Tailwind</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="mentor-card">
+                        <div class="mentor-card__avatar-wrap">
+                            <div class="mentor-card__avatar">
+                                <img src="https://i.pravatar.cc/150?img=52" alt="Rauf Abbasov">
+                            </div>
+                            <span class="mentor-card__badge" aria-label="Üst mentor">★</span>
+                        </div>
+                        <div class="mentor-card__body">
+                            <h3 class="mentor-card__name">Rauf Abbasov</h3>
+                            <p class="mentor-card__role">DevOps Engineer</p>
+                            <div class="mentor-card__tags">
+                                <span class="mentor-tag">Docker</span>
+                                <span class="mentor-tag">Kubernetes</span>
+                                <span class="mentor-tag">AWS</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
         <!-- ƏLAQƏ BÖLMƏSİ -->
         <section class="contact" id="contact">
@@ -128,8 +196,8 @@
                     <!-- Ad və Soyad sahəsi -->
                     <div class="form__group">
                         <label for="user-name" class="form__label">Adınız və Soyadınız</label>
-                        <input type="text" id="user-name" name="name" class="form__input" placeholder="Məs. Əli Məmmədov"
-                            required>
+                        <input type="text" id="user-name" name="name" class="form__input"
+                            placeholder="Məs. Əli Məmmədov" required>
                     </div>
 
                     <!-- E-poçt sahəsi -->
